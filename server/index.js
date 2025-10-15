@@ -1,16 +1,21 @@
 const express = require('express');
 const {randomBytes} = require('node:crypto');
+const cors = require('cors');
 
 const app = express();
+app.use(cors({ origin: 'http://localhost:3000' }));
+
 const PORT = process.env.PORT || 3050;
 
 app.use(express.json());
+
+
 
 const posts = [];
 const postComments = [];
 
 app.get('/posts', (req, res) => {
-  res.json({ posts: posts });
+  res.json(posts );
 });
 
 app.post('/posts', (req, res) => {
@@ -26,8 +31,8 @@ app.post('/posts', (req, res) => {
 });
 
 app.get('/posts/:id/comments', (req, res) => {
- 
-  res.json({ comments: postComments });
+  
+  res.json(postComments.filter(c => c.postId === req.params.id));
 });
 
 app.post('/posts/:id/comments', (req, res) => {
